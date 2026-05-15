@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--bg:#0d0d0f;--surf:#17171a;--surf2:#1e1e22;--surf3:#242428;--b:rgba(255,255,255,0.07);--b2:rgba(255,255,255,0.13);--b3:rgba(255,255,255,0.22);--t:#f0eee8;--m:#888580;--h:#555250;--pu:#9d8df1;--pd:#2a2440;--te:#4ecba8;--td:#1a3330;--am:#e6b84a;--re:#e05c5c;--r:12px;--rs:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.6}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:4px}
+.app{display:flex;min-height:100vh}
+/* SIDEBAR */
+.sb{width:220px;flex-shrink:0;background:var(--surf);border-right:0.5px solid var(--b);padding:20px 0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{padding:0 18px 20px;display:flex;align-items:center;gap:9px;border-bottom:0.5px solid var(--b);margin-bottom:14px}
+.logo-mark{width:30px;height:30px;background:var(--pu);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.logo-text{font-family:'DM Serif Display',serif;font-size:16px;color:var(--t)}
+.ng{padding:0 10px;margin-bottom:6px}
+.nl{font-size:10px;font-weight:600;letter-spacing:0.08em;color:var(--h);padding:0 8px;margin-bottom:4px;text-transform:uppercase}
+.ni{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--rs);cursor:pointer;color:var(--m);font-size:12px;font-weight:500;transition:all 0.15s;border:none;background:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif}
+.ni i{font-size:16px;flex-shrink:0}
+.ni:hover{color:var(--t);background:rgba(255,255,255,0.04)}
+.ni.active{color:var(--pu);background:var(--pd)}
+.ni.red{color:var(--re)}
+.ni.red:hover{background:rgba(224,92,92,0.08)}
+.sf{margin-top:auto;padding:14px 10px 0;border-top:0.5px solid var(--b)}
+/* MAIN */
+.main{flex:1;overflow-y:auto;max-height:100vh}
+.ph{padding:24px 28px 14px;border-bottom:0.5px solid var(--b)}
+.pt{font-family:'DM Serif Display',serif;font-size:24px;color:var(--t);margin-bottom:2px}
+.ps{font-size:12px;color:var(--m)}
+.sec{display:none;padding:24px 28px;animation:fi .2s ease}
+.sec.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* CARDS */
+.card{background:var(--surf);border:0.5px solid var(--b);border-radius:var(--r);padding:18px 20px;margin-bottom:14px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.ct{font-size:13px;font-weight:600;color:var(--t)}
+/* METRICS */
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.mc{background:var(--surf);border:0.5px solid var(--b);border-radius:var(--r);padding:14px 16px;cursor:text;transition:border-color .15s}
+.mc:hover{border-color:var(--b2)}
+.ml{font-size:10px;font-weight:500;color:var(--m);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.ml-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.mv{font-size:22px;font-weight:600;color:var(--t);line-height:1;outline:none;min-width:20px}
+.ms{font-size:11px;color:var(--h);margin-top:4px}
+.ms-in{font-size:11px;background:none;border:none;color:var(--h);outline:none;font-family:'DM Sans',sans-serif;width:100%;margin-top:4px;padding:0}
+/* BTN */
+.btn{padding:7px 13px;font-size:12px;font-weight:500;border:0.5px solid var(--b2);background:transparent;color:var(--m);border-radius:var(--rs);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.btn:hover{color:var(--t);border-color:var(--b3);background:rgba(255,255,255,.04)}
+.bp{background:var(--pu);border-color:var(--pu);color:#fff}.bp:hover{background:#8a79e0;color:#fff}
+.bd{border-color:rgba(224,92,92,.3);color:var(--re)}.bd:hover{background:rgba(224,92,92,.08);color:var(--re)}
+.bsm{padding:4px 10px;font-size:11px}
+.bic{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+/* FORM */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ff{grid-column:1/-1}
+.fg1{display:flex;flex-direction:column;gap:5px}
+.fl{font-size:11px;font-weight:500;color:var(--m);letter-spacing:.03em}
+.fi{padding:8px 10px;font-size:12px;border:0.5px solid var(--b2);border-radius:var(--rs);background:var(--surf2);color:var(--t);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .15s;width:100%}
+.fi:focus{border-color:var(--pu)}.fi::placeholder{color:var(--h)}
+select.fi option{background:var(--surf)}
+/* TAGS */
+.pt2{display:inline-flex;align-items:center;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px}
+.of2{background:var(--pd);color:var(--pu)}.fl2{background:var(--td);color:var(--te)}.bo2{background:rgba(255,255,255,.06);color:var(--m)}
+.bdg{display:inline-flex;font-size:9px;font-weight:600;padding:2px 7px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em}
+.bpub{background:rgba(78,203,168,.12);color:var(--te)}.bsch{background:rgba(230,184,74,.12);color:var(--am)}.bdr{background:rgba(255,255,255,.06);color:var(--m)}
+/* FILTERS */
+.filt{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fb{padding:5px 12px;font-size:11px;font-weight:500;border:0.5px solid var(--b2);background:transparent;color:var(--m);border-radius:20px;cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif}
+.fb:hover{color:var(--t)}.fb.on{background:var(--pd);border-color:var(--pu);color:var(--pu)}
+/* CONTENT GRID */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.cc{background:var(--surf2);border:0.5px solid var(--b);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all .18s}
+.cc:hover{border-color:var(--b2);transform:translateY(-2px)}
+.th{height:100px;display:flex;align-items:center;justify-content:center;font-size:32px;position:relative;background:var(--surf)}
+.thb{position:absolute;top:7px;right:7px}
+.cm{padding:9px 11px}
+.cn{font-size:12px;font-weight:500;color:var(--t);margin-bottom:3px}
+.ci{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--h)}
+.ac{background:transparent;border:1.5px dashed var(--b2);border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;min-height:155px;color:var(--h);font-size:12px;transition:all .18s}
+.ac:hover{border-color:var(--pu);color:var(--pu)}
+/* SUBS */
+.sr{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:0.5px solid var(--b)}
+.sr:last-child{border-bottom:none}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.av-of{background:var(--pd);color:var(--pu)}.av-fl{background:var(--td);color:var(--te)}
+.vip-badge{font-size:9px;font-weight:700;background:rgba(230,184,74,.15);color:var(--am);padding:1px 6px;border-radius:20px;letter-spacing:.04em}
+/* MSGS */
+.msgc{background:var(--surf2);border:0.5px solid var(--b);border-radius:var(--r);padding:14px 16px;margin-bottom:10px;transition:border-color .15s}
+.msgc:hover{border-color:var(--b2)}
+.msgtx{font-size:12px;color:var(--m);line-height:1.7;white-space:pre-wrap;background:var(--surf);border-radius:var(--rs);padding:11px 13px;margin:9px 0}
+/* CAL */
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cdn{text-align:center;font-size:10px;font-weight:600;color:var(--h);padding:5px 0;letter-spacing:.04em}
+.cd{min-height:58px;border:0.5px solid var(--b);border-radius:var(--rs);padding:5px;cursor:pointer;background:var(--surf2);transition:border-color .15s}
+.cd:hover{border-color:var(--b2)}.cd.today{border-color:var(--pu)}.cd.om{opacity:.25}
+.cnum{font-size:10px;color:var(--m);margin-bottom:2px}
+.ce{font-size:8px;font-weight:600;padding:1px 4px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eof{background:var(--pd);color:var(--pu)}.efl{background:var(--td);color:var(--te)}.ebo{background:rgba(255,255,255,.06);color:var(--m)}
+/* MODAL */
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:200;align-items:center;justify-content:center}
+.mbg.open{display:flex}
+.mo{background:var(--surf);border:0.5px solid var(--b2);border-radius:var(--r);padding:22px;width:480px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.moh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.mot{font-size:15px;font-weight:600;color:var(--t)}
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--surf);border:0.5px solid var(--b2);border-radius:var(--r);padding:12px 18px;font-size:12px;color:var(--t);display:flex;align-items:center;gap:9px;z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+.toast.show{transform:none;opacity:1}
+/* BAR CHART */
+.bch{display:flex;flex-direction:column;gap:8px}
+.br{display:flex;align-items:center;gap:10px}
+.blb{font-size:11px;color:var(--m);width:38px;text-align:right;flex-shrink:0}
+.bw{flex:1;display:flex;flex-direction:column;gap:3px}
+.bt{height:7px;background:rgba(255,255,255,.05);border-radius:20px;overflow:hidden}
+.bf{height:100%;border-radius:20px}
+.bv{font-size:11px;color:var(--m);width:46px;text-align:right;flex-shrink:0}
+/* CHECKLIST */
+.chk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--b)}
+.chk:last-child{border-bottom:none}
+.chk input[type=checkbox]{width:16px;height:16px;accent-color:var(--pu);cursor:pointer;flex-shrink:0}
+.chk-text{font-size:13px;color:var(--t);flex:1}
+.chk-text.done{text-decoration:line-through;color:var(--h)}
+/* IDEAS */
+.idea{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--b)}
+.idea:last-child{border-bottom:none}
+.idea-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+/* HORAS */
+.hora-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid var(--b)}
+.hora-row:last-child{border-bottom:none}
+/* NOTICE */
+.notice{font-size:11px;color:var(--h);padding:9px 12px;background:var(--surf2);border-radius:var(--rs);border:0.5px solid var(--b);display:flex;align-items:center;gap:7px;margin-bottom:14px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.threecol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+[contenteditable]{outline:none;border-bottom:1px dashed transparent;transition:border-color .15s;display:inline-block}
+[contenteditable]:hover{border-bottom-color:var(--b2)}
+[contenteditable]:focus{border-bottom-color:var(--pu)}
+.prog{height:3px;background:var(--surf2);border-radius:2px;overflow:hidden;margin-top:5px}
+.prog-fill{height:100%;background:var(--pu);border-radius:2px;transition:width .3s}
+@media(max-width:820px){.sb{display:none}.twocol,.fg{grid-template-columns:1fr}.threecol{grid-template-columns:1fr 1fr}.sec{padding:16px}.ph{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sb">
+  <div class="logo"><div class="logo-mark">✦</div><span class="logo-text">Creator Studio</span></div>
+  <div class="ng">
+    <div class="nl">Panel</div>
+    <button class="ni active" onclick="goTo('inicio',this)"><i class="ti ti-chart-dots-3"></i>Inicio</button>
+    <button class="ni" onclick="goTo('contenido',this)"><i class="ti ti-layout-grid"></i>Contenido</button>
+    <button class="ni" onclick="goTo('subir',this)"><i class="ti ti-cloud-upload"></i>Añadir contenido</button>
+    <button class="ni" onclick="goTo('ideas',this)"><i class="ti ti-bulb"></i>Ideas</button>
+  </div>
+  <div class="ng" style="margin-top:8px">
+    <div class="nl">Audiencia</div>
+    <button class="ni" onclick="goTo('subs',this)"><i class="ti ti-users"></i>Suscriptores</button>
+    <button class="ni" onclick="goTo('mensajes',this)"><i class="ti ti-message-dots"></i>Mensajes</button>
+    <button class="ni" onclick="goTo('calendario',this)"><i class="ti ti-calendar-event"></i>Calendario</button>
+  </div>
+  <div class="ng" style="margin-top:8px">
+    <div class="nl">Organización</div>
+    <button class="ni" onclick="goTo('objetivos',this)"><i class="ti ti-checkbox"></i>Objetivos</button>
+    <button class="ni" onclick="goTo('horas',this)"><i class="ti ti-clock"></i>Horas trabajadas</button>
+    <button class="ni" onclick="goTo('calculadora',this)"><i class="ti ti-calculator"></i>Calculadora</button>
+    <button class="ni" onclick="goTo('ajustes',this)"><i class="ti ti-adjustments-horizontal"></i>Ajustes</button>
+  </div>
+  <div class="sf">
+    <button class="ni red" onclick="resetAll()"><i class="ti ti-trash"></i>Borrar todo</button>
+  </div>
+</aside>
+
+<main class="main">
+<div class="ph"><h1 class="pt" id="pt">Inicio</h1><p class="ps" id="ps">Haz clic en cualquier número para editarlo · se guarda automáticamente</p></div>
+
+<!-- INICIO -->
+<div id="sec-inicio" class="sec active">
+  <div class="notice"><i class="ti ti-pencil" style="color:var(--pu);font-size:13px"></i>Haz clic en cualquier número o subtítulo para editarlo. Todo se guarda en tu navegador automáticamente.</div>
+  <div class="mg" id="metricsGrid"></div>
+  <div class="twocol">
+    <div>
+      <div class="card">
+        <div class="ch">
+          <span class="ct">Ingresos por mes y fuente</span>
+          <div style="display:flex;gap:5px">
+            <button class="fb on" onclick="setChartView('all',this)">Todo</button>
+            <button class="fb" onclick="setChartView('of',this)">OnlyFans</button>
+            <button class="fb" onclick="setChartView('fl',this)">Fansly</button>
+          </div>
+        </div>
+        <div id="chartLegend" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;font-size:11px;color:var(--m)"></div>
+        <div style="position:relative;width:100%;height:220px"><canvas id="mainChart" role="img" aria-label="Gráfico de ingresos por plataforma y tipo"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Desglose mensual</span></div>
+        <div class="twocol">
+          <div><div style="font-size:11px;font-weight:500;color:var(--pu);margin-bottom:10px;display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:var(--pu);display:inline-block"></span>OnlyFans</div><div class="bch" id="of-bch"></div></div>
+          <div><div style="font-size:11px;font-weight:500;color:var(--te);margin-bottom:10px;display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:var(--te);display:inline-block"></span>Fansly</div><div class="bch" id="fl-bch"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="mg" style="grid-template-columns:1fr 1fr">
+        <div class="mc"><div class="ml"><span class="ml-dot" style="background:#9d8df1"></span>OF · Suscripciones</div><div class="mv" contenteditable="true" onblur="saveStat('of_sub',this)">0</div><input class="ms-in" value="Este mes" onblur="saveStat('of_sub_s',this)"></div>
+        <div class="mc"><div class="ml"><span class="ml-dot" style="background:#534AB7"></span>OF · PPV</div><div class="mv" contenteditable="true" onblur="saveStat('of_ppv',this)">0</div><input class="ms-in" value="Este mes" onblur="saveStat('of_ppv_s',this)"></div>
+        <div class="mc"><div class="ml"><span class="ml-dot" style="background:#4ecba8"></span>FL · Suscripciones</div><div class="mv" contenteditable="true" onblur="saveStat('fl_sub',this)">0</div><input class="ms-in" value="Este mes" onblur="saveStat('fl_sub_s',this)"></div>
+        <div class="mc"><div class="ml"><span class="ml-dot" style="background:#0F6E56"></span>FL · PPV/Propinas</div><div class="mv" contenteditable="true" onblur="saveStat('fl_ppv',this)">0</div><input class="ms-in" value="Este mes" onblur="saveStat('fl_ppv_s',this)"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Próximas publicaciones</span><button class="btn bsm" onclick="goTo('calendario',null)">Ver calendario</button></div>
+        <div id="proxHome"></div>
+      </div>
+      <div class="card">
+        <div class="ch"><span class="ct">Días sin publicar</span></div>
+        <div class="twocol">
+          <div style="text-align:center;padding:10px 0">
+            <div style="font-size:28px;font-weight:600;color:var(--pu)" id="dias-of-val">—</div>
+            <div style="font-size:11px;color:var(--m);margin-top:3px">OnlyFans</div>
+            <div style="margin-top:6px"><input class="fi" type="date" id="last-of-date" onchange="updateDias()" style="font-size:11px;padding:5px 8px;text-align:center"></div>
+          </div>
+          <div style="text-align:center;padding:10px 0">
+            <div style="font-size:28px;font-weight:600;color:var(--te)" id="dias-fl-val">—</div>
+            <div style="font-size:11px;color:var(--m);margin-top:3px">Fansly</div>
+            <div style="margin-top:6px"><input class="fi" type="date" id="last-fl-date" onchange="updateDias()" style="font-size:11px;padding:5px 8px;text-align:center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div id="sec-contenido" class="sec">
+  <div class="filt">
+    <button class="fb on" onclick="filtC('todo',this)">Todo</button>
+    <button class="fb" onclick="filtC('of',this)">OnlyFans</button>
+    <button class="fb" onclick="filtC('fl',this)">Fansly</button>
+    <button class="fb" onclick="filtC('pub',this)">Publicados</button>
+    <button class="fb" onclick="filtC('sch',this)">Programados</button>
+    <button class="fb" onclick="filtC('draft',this)">Borradores</button>
+    <select class="fi" style="width:auto;margin-left:auto;font-size:11px;padding:4px 8px" onchange="sortC(this.value)">
+      <option value="fecha">Más reciente</option>
+      <option value="likes">Más likes</option>
+    </select>
+  </div>
+  <div class="cg" id="contentGrid"></div>
+</div>
+
+<!-- SUBIR -->
+<div id="sec-subir" class="sec">
+  <div class="card">
+    <div class="ct" style="margin-bottom:14px">Añadir nuevo contenido</div>
+    <div class="fg">
+      <div class="fg1 ff"><label class="fl">Título *</label><input class="fi" id="upT" type="text" placeholder="Nombre del contenido"></div>
+      <div class="fg1 ff"><label class="fl">Descripción / Caption</label><textarea class="fi" id="upD" rows="3" placeholder="Descripción para tus fans..."></textarea></div>
+      <div class="fg1 ff"><label class="fl">Notas privadas (solo tú las ves)</label><textarea class="fi" id="upN" rows="2" placeholder="Qué funcionó, ideas, referencias..."></textarea></div>
+      <div class="fg1"><label class="fl">Emoji portada</label><input class="fi" id="upI" type="text" placeholder="📷" maxlength="4"></div>
+      <div class="fg1"><label class="fl">Tipo</label><select class="fi" id="upTi"><option value="foto">Foto</option><option value="video">Vídeo</option><option value="audio">Audio</option><option value="pack">Pack</option></select></div>
+      <div class="fg1"><label class="fl">Plataforma</label><select class="fi" id="upPl"><option value="of">OnlyFans</option><option value="fl">Fansly</option><option value="both">Ambas</option></select></div>
+      <div class="fg1"><label class="fl">Estado</label><select class="fi" id="upEs"><option value="pub">Publicado</option><option value="sch">Programado</option><option value="draft">Borrador</option></select></div>
+      <div class="fg1"><label class="fl">Likes</label><input class="fi" id="upL" type="number" placeholder="0" min="0"></div>
+      <div class="fg1"><label class="fl">Precio PPV (€)</label><input class="fi" id="upPr" type="number" placeholder="0" min="0" step="0.5"></div>
+      <div class="fg1 ff"><label class="fl">Etiquetas (separadas por coma)</label><input class="fi" id="upTag" type="text" placeholder="verano, bikini, PPV..."></div>
+    </div>
+    <div style="display:flex;gap:8px"><button class="btn bp" onclick="addContent()"><i class="ti ti-plus" style="font-size:12px"></i> Añadir</button><button class="btn" onclick="clearUp()">Limpiar</button></div>
+  </div>
+</div>
+
+<!-- IDEAS -->
+<div id="sec-ideas" class="sec">
+  <div class="card">
+    <div class="ch"><span class="ct">Ideas de contenido pendientes</span><button class="btn bp bsm" onclick="openModal('ideaModal')"><i class="ti ti-plus" style="font-size:12px"></i> Nueva idea</button></div>
+    <div id="ideasList"></div>
+    <div id="ideasEmpty" style="display:none;text-align:center;padding:32px;color:var(--h);font-size:13px">
+      <i class="ti ti-bulb" style="font-size:36px;opacity:.25;display:block;margin-bottom:10px"></i>
+      Aún no tienes ideas guardadas.
+    </div>
+  </div>
+</div>
+
+<!-- SUSCRIPTORES -->
+<div id="sec-subs" class="sec">
+  <div class="mg" style="margin-bottom:16px">
+    <div class="mc"><div class="ml">Total suscriptores</div><div class="mv" contenteditable="true" onblur="saveStat('st_tot',this)">0</div><div class="ms">OF + FL</div></div>
+    <div class="mc"><div class="ml">Nuevos este mes</div><div class="mv" contenteditable="true" onblur="saveStat('st_new',this)">0</div></div>
+    <div class="mc"><div class="ml">Cancelaciones</div><div class="mv" contenteditable="true" onblur="saveStat('st_can',this)">0</div></div>
+    <div class="mc"><div class="ml">Ticket medio (€)</div><div class="mv" contenteditable="true" onblur="saveStat('st_tck',this)">0</div></div>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <span class="ct">Lista de suscriptores</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div style="display:flex;gap:4px">
+          <button class="fb on bsm" onclick="filtSubs('all',this)">Todos</button>
+          <button class="fb bsm" onclick="filtSubs('of',this)">OF</button>
+          <button class="fb bsm" onclick="filtSubs('fl',this)">FL</button>
+          <button class="fb bsm" onclick="filtSubs('vip',this)">VIP</button>
+        </div>
+        <input class="fi" type="search" placeholder="Buscar..." style="width:140px;font-size:11px;padding:5px 9px" oninput="searchSubs(this.value)">
+        <button class="btn bp bsm" onclick="openSubModal(-1)"><i class="ti ti-plus" style="font-size:11px"></i> Añadir</button>
+      </div>
+    </div>
+    <div id="subsList"></div>
+  </div>
+</div>
+
+<!-- MENSAJES -->
+<div id="sec-mensajes" class="sec">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap">
+    <p style="font-size:12px;color:var(--m)">Plantillas de mensajes automáticos. Haz clic en "Copiar" para pegarlos directamente en OnlyFans o Fansly.</p>
+    <button class="btn bp bsm" onclick="openMsgModal(-1)"><i class="ti ti-plus" style="font-size:11px"></i> Nueva plantilla</button>
+  </div>
+  <div id="msgList"></div>
+  <div id="msgEmpty" style="display:none;text-align:center;padding:40px;color:var(--h)">
+    <i class="ti ti-message-dots" style="font-size:40px;opacity:.25;display:block;margin-bottom:10px"></i>
+    <div style="margin-bottom:14px;font-size:13px">Aún no tienes plantillas.</div>
+    <button class="btn bp" onclick="openMsgModal(-1)">Crear primera plantilla</button>
+  </div>
+</div>
+
+<!-- CALENDARIO -->
+<div id="sec-calendario" class="sec">
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <button class="btn bic" onclick="chM(-1)"><i class="ti ti-chevron-left"></i></button>
+      <span style="font-family:'DM Serif Display',serif;font-size:19px;color:var(--t)" id="calTitle"></span>
+      <button class="btn bic" onclick="chM(1)"><i class="ti ti-chevron-right"></i></button>
+    </div>
+    <div class="cgrid" id="calDN"></div>
+    <div class="cgrid" style="margin-top:3px" id="calDays"></div>
+    <div style="display:flex;gap:14px;margin-top:12px;padding-top:12px;border-top:0.5px solid var(--b);flex-wrap:wrap">
+      <span style="font-size:11px;color:var(--m);display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;background:var(--pd);border:0.5px solid var(--pu);border-radius:2px;display:inline-block"></span>OnlyFans</span>
+      <span style="font-size:11px;color:var(--m);display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;background:var(--td);border:0.5px solid var(--te);border-radius:2px;display:inline-block"></span>Fansly</span>
+      <span style="font-size:11px;color:var(--m);display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;background:rgba(255,255,255,.06);border:0.5px solid var(--b2);border-radius:2px;display:inline-block"></span>Ambas</span>
+    </div>
+  </div>
+  <div class="notice"><i class="ti ti-info-circle" style="font-size:13px"></i>Haz clic en un día para añadir publicación · clic en un evento para eliminarlo.</div>
+</div>
+
+<!-- OBJETIVOS -->
+<div id="sec-objetivos" class="sec">
+  <div class="twocol">
+    <div class="card">
+      <div class="ch"><span class="ct">Objetivos de la semana</span><button class="btn bp bsm" onclick="openObjModal('week')"><i class="ti ti-plus" style="font-size:11px"></i> Añadir</button></div>
+      <div id="weekGoals"></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:0.5px solid var(--b)">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--m);margin-bottom:4px"><span>Progreso semanal</span><span id="weekPct">0%</span></div>
+        <div class="prog"><div class="prog-fill" id="weekBar" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">Objetivos del mes</span><button class="btn bp bsm" onclick="openObjModal('month')"><i class="ti ti-plus" style="font-size:11px"></i> Añadir</button></div>
+      <div id="monthGoals"></div>
+      <div style="margin-top:12px;padding-top:12px;border-top:0.5px solid var(--b)">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--m);margin-bottom:4px"><span>Progreso mensual</span><span id="monthPct">0%</span></div>
+        <div class="prog"><div class="prog-fill" id="monthBar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HORAS -->
+<div id="sec-horas" class="sec">
+  <div class="card">
+    <div class="ch"><span class="ct">Registro de horas trabajadas</span><button class="btn bp bsm" onclick="openHoraModal()"><i class="ti ti-plus" style="font-size:11px"></i> Añadir sesión</button></div>
+    <div id="horasList"></div>
+    <div id="horasEmpty" style="display:none;text-align:center;padding:28px;color:var(--h);font-size:12px">Aún no hay sesiones registradas.</div>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">Resumen semanal</span></div>
+    <div id="horasResumen"></div>
+  </div>
+</div>
+
+<!-- CALCULADORA -->
+<div id="sec-calculadora" class="sec">
+  <div class="twocol">
+    <div class="card">
+      <div class="ct" style="margin-bottom:14px">Calculadora de objetivos</div>
+      <div class="fg1" style="margin-bottom:12px"><label class="fl">Objetivo de ingresos mensuales (€)</label><input class="fi" id="calc-obj" type="number" placeholder="2000" oninput="calcular()"></div>
+      <div class="fg1" style="margin-bottom:12px"><label class="fl">Precio suscripción OF (€/mes)</label><input class="fi" id="calc-of-price" type="number" placeholder="9.99" oninput="calcular()"></div>
+      <div class="fg1" style="margin-bottom:12px"><label class="fl">Precio suscripción FL (€/mes)</label><input class="fi" id="calc-fl-price" type="number" placeholder="7.99" oninput="calcular()"></div>
+      <div class="fg1" style="margin-bottom:12px"><label class="fl">PPV medio por venta (€)</label><input class="fi" id="calc-ppv" type="number" placeholder="15" oninput="calcular()"></div>
+      <div class="fg1" style="margin-bottom:12px"><label class="fl">Suscriptores actuales (OF+FL)</label><input class="fi" id="calc-subs" type="number" placeholder="347" oninput="calcular()"></div>
+      <div class="fg1"><label class="fl">Ingresos actuales (€/mes)</label><input class="fi" id="calc-ing" type="number" placeholder="1500" oninput="calcular()"></div>
+    </div>
+    <div class="card">
+      <div class="ct" style="margin-bottom:14px">Resultados</div>
+      <div id="calcResults">
+        <div style="text-align:center;padding:24px;color:var(--h);font-size:12px">Rellena los campos de la izquierda para ver los cálculos.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AJUSTES -->
+<div id="sec-ajustes" class="sec">
+  <div class="card">
+    <div class="ch"><span class="ct">Gráfico de ingresos — últimos 6 meses</span><button class="btn bp bsm" onclick="saveChart()"><i class="ti ti-device-floppy" style="font-size:11px"></i> Guardar</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-bottom:8px">
+      <span style="font-size:10px;color:var(--h);padding:0 2px">Mes</span>
+      <span style="font-size:10px;color:#9d8df1;padding:0 2px">OF Subs (€)</span>
+      <span style="font-size:10px;color:#534AB7;padding:0 2px">OF PPV (€)</span>
+      <span style="font-size:10px;color:#4ecba8;padding:0 2px">FL Subs (€)</span>
+    </div>
+    <div id="chartEdit"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-top:6px;margin-bottom:8px">
+      <span></span>
+      <span style="font-size:10px;color:#0F6E56;padding:0 2px">FL PPV (€)</span>
+    </div>
+    <p style="font-size:11px;color:var(--h);margin-top:4px">Nota: la 4ª columna de cada fila es FL PPV/Propinas</p>
+  </div>
+  <div class="card">
+    <div class="ch"><span class="ct">Métricas del inicio</span><button class="btn bp bsm" onclick="saveMetrics()"><i class="ti ti-device-floppy" style="font-size:11px"></i> Guardar</button></div>
+    <div class="fg" id="metricsEdit"></div>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- MODALS -->
+<div class="mbg" id="subModal">
+  <div class="mo">
+    <div class="moh"><span class="mot" id="subModalT">Añadir suscriptor</span><button class="btn bic" onclick="closeModal('subModal')"><i class="ti ti-x"></i></button></div>
+    <div class="fg">
+      <div class="fg1"><label class="fl">Usuario *</label><input class="fi" id="sU" type="text" placeholder="@usuario"></div>
+      <div class="fg1"><label class="fl">Iniciales avatar</label><input class="fi" id="sI" type="text" placeholder="AB" maxlength="2"></div>
+      <div class="fg1"><label class="fl">Plataforma</label><select class="fi" id="sP"><option value="of">OnlyFans</option><option value="fl">Fansly</option></select></div>
+      <div class="fg1"><label class="fl">Importe mensual (€)</label><input class="fi" id="sM" type="text" placeholder="9,99"></div>
+      <div class="fg1"><label class="fl">Fecha de alta</label><input class="fi" id="sF" type="text" placeholder="15 may 2026"></div>
+      <div class="fg1"><label class="fl">¿Fan VIP?</label><select class="fi" id="sV"><option value="0">No</option><option value="1">Sí — VIP</option></select></div>
+      <div class="fg1 ff"><label class="fl">Notas (qué le gusta, qué ha comprado...)</label><textarea class="fi" id="sN" rows="3" placeholder="Le gustan los PPV, siempre propina..."></textarea></div>
+      <div class="fg1 ff"><label class="fl">Renovación próxima</label><input class="fi" id="sR" type="date"></div>
+    </div>
+    <div style="display:flex;gap:7px"><button class="btn bp" onclick="saveSub()">Guardar</button><button class="btn" onclick="closeModal('subModal')">Cancelar</button></div>
+  </div>
+</div>
+
+<div class="mbg" id="subDetailModal">
+  <div class="mo">
+    <div class="moh"><span class="mot" id="subDetailT">Detalles</span><button class="btn bic" onclick="closeModal('subDetailModal')"><i class="ti ti-x"></i></button></div>
+    <div id="subDetailBody"></div>
+    <div style="display:flex;gap:7px;margin-top:14px">
+      <button class="btn bp" id="subDetailEditBtn">Editar</button>
+      <button class="btn bd" id="subDetailDelBtn"><i class="ti ti-trash" style="font-size:12px"></i> Eliminar</button>
+      <button class="btn" onclick="closeModal('subDetailModal')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="contentModal">
+  <div class="mo">
+    <div class="moh"><span class="mot">Editar contenido</span><button class="btn bic" onclick="closeModal('contentModal')"><i class="ti ti-x"></i></button></div>
+    <div class="fg">
+      <div class="fg1 ff"><label class="fl">Título</label><input class="fi" id="eT" type="text"></div>
+      <div class="fg1 ff"><label class="fl">Notas privadas</label><textarea class="fi" id="eN" rows="2" placeholder="Solo tú las ves..."></textarea></div>
+      <div class="fg1"><label class="fl">Emoji</label><input class="fi" id="eI" type="text" maxlength="4"></div>
+      <div class="fg1"><label class="fl">Likes</label><input class="fi" id="eL" type="number" min="0"></div>
+      <div class="fg1"><label class="fl">Plataforma</label><select class="fi" id="ePl"><option value="of">OnlyFans</option><option value="fl">Fansly</option><option value="both">Ambas</option></select></div>
+      <div class="fg1"><label class="fl">Estado</label><select class="fi" id="eEs"><option value="pub">Publicado</option><option value="sch">Programado</option><option value="draft">Borrador</option></select></div>
+      <div class="fg1 ff"><label class="fl">Etiquetas</label><input class="fi" id="eTg" type="text" placeholder="verano, PPV..."></div>
+    </div>
+    <div style="display:flex;gap:7px">
+      <button class="btn bp" onclick="saveContentEdit()">Guardar</button>
+      <button class="btn bd" onclick="delContent()"><i class="ti ti-trash" style="font-size:11px"></i> Eliminar</button>
+      <button class="btn" onclick="closeModal('contentModal')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="msgModal">
+  <div class="mo">
+    <div class="moh"><span class="mot" id="msgModalT">Nueva plantilla</span><button class="btn bic" onclick="closeModal('msgModal')"><i class="ti ti-x"></i></button></div>
+    <div class="fg1" style="margin-bottom:10px"><label class="fl">Nombre *</label><input class="fi" id="mN" type="text" placeholder="Bienvenida nuevo suscriptor"></div>
+    <div class="fg">
+      <div class="fg1"><label class="fl">Plataforma</label><select class="fi" id="mP"><option value="both">Ambas</option><option value="of">Solo OnlyFans</option><option value="fl">Solo Fansly</option></select></div>
+      <div class="fg1"><label class="fl">Tipo</label><select class="fi" id="mTi"><option>Bienvenida</option><option>Renovación</option><option>Promoción PPV</option><option>Agradecimiento propina</option><option>Reactivar suscriptor</option><option>Mensaje masivo</option><option>Personalizado</option></select></div>
+    </div>
+    <div class="fg1" style="margin-bottom:8px"><label class="fl">Variables rápidas</label>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px">
+        <button class="fb bsm" onclick="insVar('{nombre}')">+nombre</button>
+        <button class="fb bsm" onclick="insVar('{días}')">+días restantes</button>
+        <button class="fb bsm" onclick="insVar('{precio}')">+precio</button>
+        <button class="fb bsm" onclick="insVar('❤️')">❤️</button>
+        <button class="fb bsm" onclick="insVar('🔥')">🔥</button>
+        <button class="fb bsm" onclick="insVar('💜')">💜</button>
+        <button class="fb bsm" onclick="insVar('✨')">✨</button>
+        <button class="fb bsm" onclick="insVar('🥰')">🥰</button>
+      </div>
+    </div>
+    <div class="fg1" style="margin-bottom:14px"><label class="fl">Texto del mensaje *</label><textarea class="fi" id="mTx" rows="7" placeholder="Escribe aquí tu mensaje..."></textarea></div>
+    <div style="display:flex;gap:7px"><button class="btn bp" onclick="saveMsg()">Guardar</button><button class="btn" onclick="closeModal('msgModal')">Cancelar</button></div>
+  </div>
+</div>
+
+<div class="mbg" id="calModal">
+  <div class="mo">
+    <div class="moh"><span class="mot" id="calModalT">Añadir publicación</span><button class="btn bic" onclick="closeModal('calModal')"><i class="ti ti-x"></i></button></div>
+    <div class="fg1" style="margin-bottom:10px"><label class="fl">Descripción *</label><input class="fi" id="ceTx" type="text" placeholder="Pack verano, Vídeo PPV..."></div>
+    <div class="fg">
+      <div class="fg1"><label class="fl">Hora</label><input class="fi" id="ceHr" type="time" value="18:00"></div>
+      <div class="fg1"><label class="fl">Plataforma</label><select class="fi" id="cePl"><option value="of">OnlyFans</option><option value="fl">Fansly</option><option value="both">Ambas</option></select></div>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:6px"><button class="btn bp" onclick="saveCalEvt()">Guardar</button><button class="btn" onclick="closeModal('calModal')">Cancelar</button></div>
+  </div>
+</div>
+
+<div class="mbg" id="objModal">
+  <div class="mo">
+    <div class="moh"><span class="mot" id="objModalT">Nuevo objetivo</span><button class="btn bic" onclick="closeModal('objModal')"><i class="ti ti-x"></i></button></div>
+    <div class="fg1" style="margin-bottom:14px"><label class="fl">Objetivo *</label><input class="fi" id="objTx" type="text" placeholder="Publicar 3 veces, responder mensajes..."></div>
+    <div style="display:flex;gap:7px"><button class="btn bp" onclick="saveObj()">Guardar</button><button class="btn" onclick="closeModal('objModal')">Cancelar</button></div>
+  </div>
+</div>
+
+<div class="mbg" id="horaModal">
+  <div class="mo">
+    <div class="moh"><span class="mot">Registrar sesión de trabajo</span><button class="btn bic" onclick="closeModal('horaModal')"><i class="ti ti-x"></i></button></div>
+    <div class="fg">
+      <div class="fg1"><label class="fl">Fecha</label><input class="fi" id="hrFe" type="date"></div>
+      <div class="fg1"><label class="fl">Horas trabajadas</label><input class="fi" id="hrH" type="number" placeholder="2" min="0" step="0.5"></div>
+      <div class="fg1"><label class="fl">Actividad</label><select class="fi" id="hrAc"><option>Crear contenido</option><option>Edición</option><option>Responder mensajes</option><option>Planificación</option><option>Sesión de fotos</option><option>Grabación vídeo</option><option>Redes sociales</option><option>Otro</option></select></div>
+      <div class="fg1"><label class="fl">Plataforma</label><select class="fi" id="hrPl"><option value="of">OnlyFans</option><option value="fl">Fansly</option><option value="both">Ambas</option><option value="gen">General</option></select></div>
+      <div class="fg1 ff"><label class="fl">Notas</label><input class="fi" id="hrNo" type="text" placeholder="Opcional..."></div>
+    </div>
+    <div style="display:flex;gap:7px"><button class="btn bp" onclick="saveHora()">Guardar</button><button class="btn" onclick="closeModal('horaModal')">Cancelar</button></div>
+  </div>
+</div>
+
+<div class="mbg" id="ideaModal">
+  <div class="mo">
+    <div class="moh"><span class="mot">Nueva idea</span><button class="btn bic" onclick="closeModal('ideaModal')"><i class="ti ti-x"></i></button></div>
+    <div class="fg1" style="margin-bottom:10px"><label class="fl">Idea *</label><input class="fi" id="idTx" type="text" placeholder="Sesión de playa con outfit nuevo..."></div>
+    <div class="fg">
+      <div class="fg1"><label class="fl">Plataforma</label><select class="fi" id="idPl"><option value="of">OnlyFans</option><option value="fl">Fansly</option><option value="both">Ambas</option></select></div>
+      <div class="fg1"><label class="fl">Prioridad</label><select class="fi" id="idPr"><option value="alta">Alta 🔥</option><option value="media">Media</option><option value="baja">Baja</option></select></div>
+      <div class="fg1 ff"><label class="fl">Notas</label><textarea class="fi" id="idNo" rows="2" placeholder="Referencias, detalles..."></textarea></div>
+    </div>
+    <div style="display:flex;gap:7px"><button class="btn bp" onclick="saveIdea()">Guardar</button><button class="btn" onclick="closeModal('ideaModal')">Cancelar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-circle-check" style="color:var(--te);font-size:16px"></i><span id="toastMsg"></span></div>
+
+<script>
+// ── STORAGE ──────────────────────────────────────────
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v!==null?JSON.parse(v):d}catch{return d}};
+const ss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+// ── STATE ─────────────────────────────────────────────
+let metrics=ls('cs3_met',[
+  {label:'Ingresos totales mes',val:'0',sub:'OF + FL',key:'m0'},
+  {label:'Total suscriptores',val:'0',sub:'OF + FL',key:'m1'},
+  {label:'Publicaciones mes',val:'0',sub:'Este mes',key:'m2'},
+  {label:'Mensajes sin leer',val:'0',sub:'OF + FL',key:'m3'},
+]);
+let contenidos=ls('cs3_cont',[]);
+let suscriptores=ls('cs3_subs',[]);
+let mensajes=ls('cs3_msgs',[]);
+let calEvts=ls('cs3_cal',{});
+let chart_d=ls('cs3_chart',{labels:['Mes 1','Mes 2','Mes 3','Mes 4','Mes 5','Mes 6'],ofS:[0,0,0,0,0,0],ofP:[0,0,0,0,0,0],flS:[0,0,0,0,0,0],flP:[0,0,0,0,0,0]});
+let stats=ls('cs3_stats',{});
+let weekGoals=ls('cs3_wg',[]);
+let monthGoals=ls('cs3_mg',[]);
+let horas=ls('cs3_hr',[]);
+let ideas=ls('cs3_id',[]);
+let calY=2026,calM=4,cFilt='todo',sFilt='all',sQ='',editCI=null,editSI=-1,editMI=-1,objType='week',calKey=null,editHI=-1;
+let mainChart=null,chartView='all';
+
+// ── NAV ──────────────────────────────────────────────
+const titles={inicio:{t:'Inicio',s:'Haz clic en cualquier número para editarlo · se guarda automáticamente'},contenido:{t:'Contenido',s:'Haz clic en una tarjeta para editarla · clic en + para añadir'},subir:{t:'Añadir contenido',s:'Rellena el formulario y añádelo a tu biblioteca'},ideas:{t:'Ideas de contenido',s:'Tu lista de ideas pendientes'},subs:{t:'Suscriptores',s:'Gestiona tu comunidad'},mensajes:{t:'Mensajes automáticos',s:'Plantillas listas para copiar y pegar'},calendario:{t:'Calendario editorial',s:'Clic en un día para programar publicación'},objetivos:{t:'Objetivos',s:'Check semanal y mensual de tareas'},horas:{t:'Horas trabajadas',s:'Registro de tu tiempo por actividad'},calculadora:{t:'Calculadora de objetivos',s:'Cuánto necesitas para llegar a tu meta'},ajustes:{t:'Ajustes',s:'Edita el gráfico y las métricas del inicio'}};
+
+function goTo(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  const p=titles[id]||{t:id,s:''};
+  document.getElementById('pt').textContent=p.t;
+  document.getElementById('ps').textContent=p.s;
+  const fns={inicio:initInicio,contenido:renderContent,subs:renderSubs,mensajes:renderMensajes,calendario:renderCal,objetivos:renderObjetivos,horas:renderHoras,ajustes:renderAjustes,ideas:renderIdeas};
+  if(fns[id])fns[id]();
+}
+
+// ── INICIO ────────────────────────────────────────────
+function initInicio(){renderMetrics();buildChart(chartView);buildDesglose();renderProximas();updateDias();}
+
+function renderMetrics(){
+  document.getElementById('metricsGrid').innerHTML=metrics.map((m,i)=>`
+    <div class="mc"><div class="ml">${m.label}</div>
+    <div class="mv" contenteditable="true" onblur="saveMetV(${i},this)">${m.val}</div>
+    <input class="ms-in" value="${m.sub}" placeholder="subtítulo..." onblur="saveMetS(${i},this.value)"></div>`).join('');
+  // restore inline stats
+  Object.keys(stats).forEach(k=>{const el=document.querySelector(`[onblur*="saveStat('${k}'"]`);if(el&&el.tagName!=='INPUT')el.textContent=stats[k]||'0';});
+}
+function saveMetV(i,el){metrics[i].val=el.textContent.trim()||'0';ss('cs3_met',metrics);toast('Guardado ✓');}
+function saveMetS(i,v){metrics[i].sub=v;ss('cs3_met',metrics);}
+function saveStat(k,el){stats[k]=(el.tagName==='INPUT'?el.value:el.textContent).trim()||'0';ss('cs3_stats',stats);}
+
+// ── CHART ─────────────────────────────────────────────
+const allDS=()=>[
+  {label:'OF · Suscripciones',data:[...chart_d.ofS],backgroundColor:'#9d8df1',stack:'of',borderRadius:3,borderSkipped:false},
+  {label:'OF · PPV',data:[...chart_d.ofP],backgroundColor:'#534AB7',stack:'of',borderRadius:3,borderSkipped:false},
+  {label:'FL · Suscripciones',data:[...chart_d.flS],backgroundColor:'#4ecba8',stack:'fl',borderRadius:3,borderSkipped:false},
+  {label:'FL · PPV/Propinas',data:[...chart_d.flP],backgroundColor:'#0F6E56',stack:'fl',borderRadius:3,borderSkipped:false},
+];
+function getDS(v){const a=allDS();if(v==='of')return a.slice(0,2);if(v==='fl')return a.slice(2);return a;}
+
+function buildChart(v){
+  chartView=v;
+  const canvas=document.getElementById('mainChart');if(!canvas)return;
+  if(mainChart){mainChart.destroy();mainChart=null;}
+  const ds=getDS(v);
+  mainChart=new Chart(canvas,{type:'bar',data:{labels:chart_d.labels,datasets:ds},options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: €${Math.round(c.raw).toLocaleString('es-ES')}`}}},
+    scales:{
+      x:{stacked:true,grid:{display:false},ticks:{color:'#888580',font:{size:11}},border:{display:false}},
+      y:{stacked:true,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#888580',font:{size:11},callback:v=>'€'+Math.round(v).toLocaleString('es-ES')},border:{display:false}}
+    }
+  }});
+  const leg=document.getElementById('chartLegend');if(leg)leg.innerHTML=ds.map(d=>`<span style="display:flex;align-items:center;gap:4px"><span style="width:9px;height:9px;border-radius:2px;background:${d.backgroundColor};display:inline-block"></span>${d.label}</span>`).join('');
+}
+
+function setChartView(v,btn){
+  document.querySelectorAll('#sec-inicio .fb').forEach(b=>{if(['all','of','fl'].some(x=>b.onclick&&b.onclick.toString().includes("'"+x+"'")))b.classList.remove('on');});
+  btn.classList.add('on');buildChart(v);
+}
+
+function buildDesglose(){
+  const max=Math.max(...chart_d.ofS.map((s,i)=>s+chart_d.ofP[i]),...chart_d.flS.map((s,i)=>s+chart_d.flP[i]),1);
+  const mkRow=(m,s,p,sc,pc)=>{const tot=s+p;const sw=Math.round(s/max*100);const pw=Math.round(p/max*100);return`<div class="br"><span class="blb">${m}</span><div class="bw"><div class="bt"><div class="bf" style="width:${sw}%;background:${sc}"></div></div><div class="bt"><div class="bf" style="width:${pw}%;background:${pc}"></div></div></div><span class="bv">€${Math.round(tot)}</span></div>`;};
+  const ofEl=document.getElementById('of-bch');const flEl=document.getElementById('fl-bch');
+  if(ofEl)ofEl.innerHTML=chart_d.labels.map((m,i)=>mkRow(m,chart_d.ofS[i],chart_d.ofP[i],'#9d8df1','#534AB7')).join('');
+  if(flEl)flEl.innerHTML=chart_d.labels.map((m,i)=>mkRow(m,chart_d.flS[i],chart_d.flP[i],'#4ecba8','#0F6E56')).join('');
+}
+
+// ── DIAS SIN PUBLICAR ─────────────────────────────────
+function updateDias(){
+  const ofDate=document.getElementById('last-of-date').value;
+  const flDate=document.getElementById('last-fl-date').value;
+  const diff=d=>{if(!d)return'—';const ms=new Date()-new Date(d);return Math.floor(ms/86400000);};
+  const ofV=document.getElementById('dias-of-val');const flV=document.getElementById('dias-fl-val');
+  if(ofV){const v=diff(ofDate);ofV.textContent=v==='—'?'—':v+'d';ofV.style.color=typeof v==='number'&&v>3?'var(--re)':'var(--pu)';}
+  if(flV){const v=diff(flDate);flV.textContent=v==='—'?'—':v+'d';flV.style.color=typeof v==='number'&&v>3?'var(--re)':'var(--te)';}
+  if(ofDate)ss('cs3_of_date',ofDate);
+  if(flDate)ss('cs3_fl_date',flDate);
+}
+function loadDias(){
+  const od=ls('cs3_of_date','');const fd=ls('cs3_fl_date','');
+  if(od){const el=document.getElementById('last-of-date');if(el)el.value=od;}
+  if(fd){const el=document.getElementById('last-fl-date');if(el)el.value=fd;}
+  updateDias();
+}
+
+function renderProximas(){
+  const today=new Date();today.setHours(0,0,0,0);
+  const evts=[];Object.keys(calEvts).sort().forEach(k=>(calEvts[k]||[]).forEach(e=>evts.push({key:k,...e})));
+  const fut=evts.filter(e=>new Date(e.key)>=today).slice(0,5);
+  const el=document.getElementById('proxHome');if(!el)return;
+  if(!fut.length){el.innerHTML=`<div style="color:var(--h);font-size:12px;padding:10px 0">Sin publicaciones programadas. <button class="btn bsm" onclick="goTo('calendario',null)" style="margin-left:4px">Añadir</button></div>`;return;}
+  el.innerHTML=fut.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:0.5px solid var(--b)"><span class="pt2 ${e.p==='of'?'of2':e.p==='fl'?'fl2':'bo2'}">${e.p==='of'?'OF':e.p==='fl'?'FL':'OF+FL'}</span><span style="flex:1;font-size:12px;color:var(--t)">${e.txt}</span><span style="font-size:11px;color:var(--h)">${e.key}${e.hora?' '+e.hora:''}</span></div>`).join('');
+}
+
+// ── CONTENIDO ─────────────────────────────────────────
+let cSort='fecha';
+function renderContent(){
+  const sl={pub:'Publicado',sch:'Programado',draft:'Borrador'};const sc={pub:'bpub',sch:'bsch',draft:'bdr'};
+  const pc=p=>p==='of'?'of2':p==='fl'?'fl2':'bo2';const pl=p=>p==='of'?'OF':p==='fl'?'FL':'OF+FL';
+  let list=contenidos.filter(c=>cFilt==='todo'||(c.plat===cFilt)||(['pub','sch','draft'].includes(cFilt)&&c.estado===cFilt));
+  if(cSort==='likes')list=[...list].sort((a,b)=>(b.likes||0)-(a.likes||0));
+  document.getElementById('contentGrid').innerHTML=list.map(c=>`
+    <div class="cc" onclick="openContentModal(${c.id})">
+      <div class="th">${c.icono||'📄'}<span class="thb"><span class="bdg ${sc[c.estado]}">${sl[c.estado]}</span></span></div>
+      <div class="cm"><div class="cn">${c.nombre}</div>
+      <div class="ci"><span class="pt2 ${pc(c.plat)}" style="font-size:9px">${pl(c.plat)}</span>${c.likes>0?`<span>❤️ ${c.likes}</span>`:''}</div>
+      ${c.tags?`<div style="font-size:9px;color:var(--h);margin-top:3px">${c.tags}</div>`:''}</div>
+    </div>`).join('')+`<div class="ac" onclick="goTo('subir',null)"><i class="ti ti-plus" style="font-size:22px"></i><span>Añadir</span></div>`;
+}
+function filtC(f,btn){cFilt=f;document.querySelectorAll('#sec-contenido .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderContent();}
+function sortC(v){cSort=v;renderContent();}
+function addContent(){
+  const n=document.getElementById('upT').value.trim();if(!n){toast('Escribe un título');return;}
+  contenidos.unshift({id:Date.now(),nombre:n,desc:document.getElementById('upD').value,notas:document.getElementById('upN').value,icono:document.getElementById('upI').value||'📄',tipo:document.getElementById('upTi').value,plat:document.getElementById('upPl').value,estado:document.getElementById('upEs').value,likes:parseInt(document.getElementById('upL').value)||0,precio:document.getElementById('upPr').value,tags:document.getElementById('upTag').value});
+  ss('cs3_cont',contenidos);clearUp();toast('Contenido añadido ✓');
+}
+function clearUp(){['upT','upD','upN','upI','upL','upPr','upTag'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});}
+function openContentModal(id){editCI=id;const c=contenidos.find(x=>x.id===id);if(!c)return;document.getElementById('eT').value=c.nombre;document.getElementById('eN').value=c.notas||'';document.getElementById('eI').value=c.icono||'';document.getElementById('eL').value=c.likes||0;document.getElementById('ePl').value=c.plat;document.getElementById('eEs').value=c.estado;document.getElementById('eTg').value=c.tags||'';document.getElementById('contentModal').classList.add('open');}
+function saveContentEdit(){const i=contenidos.findIndex(x=>x.id===editCI);if(i<0)return;Object.assign(contenidos[i],{nombre:document.getElementById('eT').value,notas:document.getElementById('eN').value,icono:document.getElementById('eI').value,likes:parseInt(document.getElementById('eL').value)||0,plat:document.getElementById('ePl').value,estado:document.getElementById('eEs').value,tags:document.getElementById('eTg').value});ss('cs3_cont',contenidos);closeModal('contentModal');renderContent();toast('Guardado ✓');}
+function delContent(){contenidos=contenidos.filter(x=>x.id!==editCI);ss('cs3_cont',contenidos);closeModal('contentModal');renderContent();toast('Eliminado');}
+
+// ── IDEAS ─────────────────────────────────────────────
+function renderIdeas(){
+  const el=document.getElementById('ideasList');const em=document.getElementById('ideasEmpty');
+  if(!ideas.length){el.innerHTML='';em.style.display='block';return;}em.style.display='none';
+  const pc=p=>p==='of'?'of2':p==='fl'?'fl2':'bo2';const pl=p=>p==='of'?'OF':p==='fl'?'FL':'OF+FL';
+  const pcolor={alta:'var(--re)',media:'var(--am)',baja:'var(--te)'};
+  el.innerHTML=ideas.map((id,i)=>`
+    <div class="idea">
+      <span class="idea-dot" style="background:${pcolor[id.prior]||'var(--m)'}"></span>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:500;color:var(--t)">${id.txt}</div>
+        ${id.notas?`<div style="font-size:11px;color:var(--h);margin-top:2px">${id.notas}</div>`:''}
+        <div style="margin-top:4px;display:flex;align-items:center;gap:6px"><span class="pt2 ${pc(id.plat)}" style="font-size:9px">${pl(id.plat)}</span><span style="font-size:9px;color:var(--h)">${id.prior}</span></div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="btn bsm bp" onclick="convertIdeaToContent(${i})" title="Convertir en contenido"><i class="ti ti-arrow-right" style="font-size:11px"></i></button>
+        <button class="btn bsm bd" onclick="delIdea(${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+      </div>
+    </div>`).join('');
+}
+function saveIdea(){const t=document.getElementById('idTx').value.trim();if(!t){toast('Escribe una idea');return;}ideas.unshift({txt:t,plat:document.getElementById('idPl').value,prior:document.getElementById('idPr').value,notas:document.getElementById('idNo').value});ss('cs3_id',ideas);closeModal('ideaModal');renderIdeas();toast('Idea guardada ✓');}
+function delIdea(i){ideas.splice(i,1);ss('cs3_id',ideas);renderIdeas();}
+function convertIdeaToContent(i){const id=ideas[i];document.getElementById('upT').value=id.txt;document.getElementById('upPl').value=id.plat==='both'?'both':id.plat;document.getElementById('upN').value=id.notas||'';goTo('subir',null);toast('Idea lista en el formulario de subida');}
+
+// ── SUSCRIPTORES ──────────────────────────────────────
+function renderSubs(){
+  ['st_tot','st_new','st_can','st_tck'].forEach(k=>{const el=document.querySelector(`[onblur*="saveStat('${k}'"]`);if(el)el.textContent=stats[k]||'0';});
+  renderSubsList();
+}
+function renderSubsList(){
+  const list=suscriptores.filter(s=>{
+    if(sFilt==='of'&&s.plat!=='of')return false;
+    if(sFilt==='fl'&&s.plat!=='fl')return false;
+    if(sFilt==='vip'&&!s.vip)return false;
+    if(sQ&&!s.nombre.toLowerCase().includes(sQ.toLowerCase()))return false;
+    return true;
+  });
+  const el=document.getElementById('subsList');
+  if(!list.length){el.innerHTML=`<div style="color:var(--h);font-size:12px;padding:18px 0;text-align:center">${sQ?'No hay resultados.':'Aún no hay suscriptores. Añade el primero.'}</div>`;return;}
+  // check renewals
+  const today=new Date();today.setHours(0,0,0,0);
+  el.innerHTML=list.map(s=>{
+    const idx=suscriptores.indexOf(s);
+    const renOk=s.renov&&(new Date(s.renov)-today)<=7*86400000&&new Date(s.renov)>=today;
+    return`<div class="sr">
+      <div class="av ${s.plat==='fl'?'av-fl':'av-of'}">${(s.ini||'??').toUpperCase()}</div>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="font-size:13px;font-weight:500;color:var(--t)">${s.nombre}</span>
+          ${s.vip?`<span class="vip-badge">VIP</span>`:''}
+          ${renOk?`<span style="font-size:9px;font-weight:600;background:rgba(224,92,92,.12);color:var(--re);padding:1px 6px;border-radius:20px">Renueva pronto</span>`:''}
+        </div>
+        <div style="font-size:10px;color:var(--h);margin-top:2px;display:flex;align-items:center;gap:5px">
+          <span class="pt2 ${s.plat==='fl'?'fl2':'of2'}" style="font-size:9px">${s.plat==='of'?'OnlyFans':'Fansly'}</span>
+          ${s.notas?`<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px">${s.notas}</span>`:''}
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:13px;font-weight:500;color:var(--t)">€${s.monto}/mes</div>
+        <div style="font-size:10px;color:var(--h)">${s.fecha||''}</div>
+      </div>
+      <button class="btn bic" onclick="openSubDetail(${idx})"><i class="ti ti-eye" style="font-size:13px"></i></button>
+      <button class="btn bic" onclick="openSubModal(${idx})"><i class="ti ti-pencil" style="font-size:13px"></i></button>
+    </div>`;}).join('');
+}
+function filtSubs(f,btn){sFilt=f;document.querySelectorAll('#sec-subs .fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderSubsList();}
+function searchSubs(q){sQ=q;renderSubsList();}
+function openSubModal(i){
+  editSI=i;const s=i>=0?suscriptores[i]:{};
+  document.getElementById('subModalT').textContent=i>=0?'Editar suscriptor':'Añadir suscriptor';
+  document.getElementById('sU').value=s.nombre||'';document.getElementById('sI').value=s.ini||'';document.getElementById('sP').value=s.plat||'of';document.getElementById('sM').value=s.monto||'';document.getElementById('sF').value=s.fecha||'';document.getElementById('sV').value=s.vip?'1':'0';document.getElementById('sN').value=s.notas||'';document.getElementById('sR').value=s.renov||'';
+  document.getElementById('subModal').classList.add('open');
+}
+function saveSub(){const n=document.getElementById('sU').value.trim();if(!n){toast('Escribe un usuario');return;}const s={nombre:n,ini:(document.getElementById('sI').value||n.slice(1,3)||'??').toUpperCase().slice(0,2),plat:document.getElementById('sP').value,monto:document.getElementById('sM').value||'0',fecha:document.getElementById('sF').value||'Hoy',vip:document.getElementById('sV').value==='1',notas:document.getElementById('sN').value,renov:document.getElementById('sR').value};if(editSI>=0)suscriptores[editSI]=s;else suscriptores.unshift(s);ss('cs3_subs',suscriptores);closeModal('subModal');renderSubsList();toast('Guardado ✓');}
+function openSubDetail(i){const s=suscriptores[i];document.getElementById('subDetailT').textContent=s.nombre;document.getElementById('subDetailBody').innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;justify-content:space-between"><span style="color:var(--m);font-size:12px">Plataforma</span><span class="pt2 ${s.plat==='fl'?'fl2':'of2'}">${s.plat==='of'?'OnlyFans':'Fansly'}</span></div>
+  <div style="display:flex;justify-content:space-between"><span style="color:var(--m);font-size:12px">Importe</span><span style="font-size:13px;font-weight:500;color:var(--t)">€${s.monto}/mes</span></div>
+  <div style="display:flex;justify-content:space-between"><span style="color:var(--m);font-size:12px">Alta</span><span style="font-size:12px;color:var(--t)">${s.fecha||'—'}</span></div>
+  <div style="display:flex;justify-content:space-between"><span style="color:var(--m);font-size:12px">Renovación</span><span style="font-size:12px;color:var(--t)">${s.renov||'—'}</span></div>
+  <div style="display:flex;justify-content:space-between"><span style="color:var(--m);font-size:12px">VIP</span><span style="font-size:12px;color:var(--t)">${s.vip?'Sí ⭐':'No'}</span></div>
+  ${s.notas?`<div style="border-top:0.5px solid var(--b);padding-top:10px"><div style="color:var(--m);font-size:12px;margin-bottom:5px">Notas</div><div style="font-size:12px;color:var(--t);line-height:1.6">${s.notas}</div></div>`:''}
+</div>`;
+  document.getElementById('subDetailEditBtn').onclick=()=>{closeModal('subDetailModal');openSubModal(i);};
+  document.getElementById('subDetailDelBtn').onclick=()=>{if(!confirm('¿Eliminar este suscriptor?'))return;suscriptores.splice(i,1);ss('cs3_subs',suscriptores);closeModal('subDetailModal');renderSubsList();toast('Eliminado');};
+  document.getElementById('subDetailModal').classList.add('open');
+}
+
+// ── MENSAJES ──────────────────────────────────────────
+function renderMensajes(){
+  const el=document.getElementById('msgList');const em=document.getElementById('msgEmpty');
+  if(!mensajes.length){el.innerHTML='';em.style.display='block';return;}em.style.display='none';
+  const plL=p=>p==='of'?'OnlyFans':p==='fl'?'Fansly':'Ambas';const plC=p=>p==='of'?'of2':p==='fl'?'fl2':'bo2';
+  el.innerHTML=mensajes.map((m,i)=>`<div class="msgc">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px">
+      <div><div style="font-size:13px;font-weight:600;color:var(--t)">${m.nombre}</div>
+      <div style="font-size:10px;color:var(--h);margin-top:2px"><span class="pt2 ${plC(m.plat)}" style="font-size:9px">${plL(m.plat)}</span> · ${m.tipo}</div></div>
+      <div style="display:flex;gap:5px;flex-shrink:0">
+        <button class="btn bsm" onclick="copyMsg(${i})"><i class="ti ti-copy" style="font-size:11px"></i> Copiar</button>
+        <button class="btn bsm" onclick="openMsgModal(${i})"><i class="ti ti-pencil" style="font-size:11px"></i></button>
+        <button class="btn bsm bd" onclick="delMsg(${i})"><i class="ti ti-trash" style="font-size:11px"></i></button>
+      </div>
+    </div>
+    <div class="msgtx">${esc(m.texto)}</div>
+  </div>`).join('');
+}
+function openMsgModal(i){editMI=i;const m=i>=0?mensajes[i]:{};document.getElementById('msgModalT').textContent=i>=0?'Editar plantilla':'Nueva plantilla';document.getElementById('mN').value=m.nombre||'';document.getElementById('mP').value=m.plat||'both';document.getElementById('mTi').value=m.tipo||'Bienvenida';document.getElementById('mTx').value=m.texto||'';document.getElementById('msgModal').classList.add('open');}
+function saveMsg(){const n=document.getElementById('mN').value.trim();const t=document.getElementById('mTx').value.trim();if(!n||!t){toast('Rellena nombre y mensaje');return;}const m={nombre:n,plat:document.getElementById('mP').value,tipo:document.getElementById('mTi').value,texto:t};if(editMI>=0)mensajes[editMI]=m;else mensajes.push(m);ss('cs3_msgs',mensajes);closeModal('msgModal');renderMensajes();toast('Plantilla guardada ✓');}
+function delMsg(i){if(!confirm('¿Eliminar?'))return;mensajes.splice(i,1);ss('cs3_msgs',mensajes);renderMensajes();toast('Eliminado');}
+function copyMsg(i){navigator.clipboard.writeText(mensajes[i].texto).then(()=>toast('Copiado al portapapeles ✓')).catch(()=>toast('No se pudo copiar'));}
+function insVar(v){const ta=document.getElementById('mTx');const s=ta.selectionStart,e=ta.selectionEnd;ta.value=ta.value.slice(0,s)+v+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+v.length;}
+
+// ── CALENDARIO ────────────────────────────────────────
+function renderCal(){
+  const ms=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('calTitle').textContent=`${ms[calM]} ${calY}`;
+  document.getElementById('calDN').innerHTML=['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map(d=>`<div class="cdn">${d}</div>`).join('');
+  const fd=new Date(calY,calM,1).getDay(),off=fd===0?6:fd-1,dim=new Date(calY,calM+1,0).getDate(),today=new Date();
+  let c='';
+  for(let i=0;i<off;i++){const pd=new Date(calY,calM,1-off+i);c+=`<div class="cd om"><div class="cnum">${pd.getDate()}</div></div>`;}
+  for(let d=1;d<=dim;d++){
+    const isTd=d===today.getDate()&&calM===today.getMonth()&&calY===today.getFullYear();
+    const key=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs=calEvts[key]||[];
+    const dots=evs.map((e,ei)=>`<div class="ce ${e.p==='of'?'eof':e.p==='fl'?'efl':'ebo'}" onclick="event.stopPropagation();delCalEvt('${key}',${ei})">${e.hora?e.hora+' ':''} ${e.txt}</div>`).join('');
+    c+=`<div class="cd${isTd?' today':''}" onclick="openCalModal('${key}')"><div class="cnum">${d}</div>${dots}</div>`;
+  }
+  document.getElementById('calDays').innerHTML=c;
+}
+function chM(d){calM+=d;if(calM>11){calM=0;calY++;}if(calM<0){calM=11;calY--;}renderCal();}
+function openCalModal(key){calKey=key;document.getElementById('calModalT').textContent='Añadir · '+key;document.getElementById('ceTx').value='';document.getElementById('ceHr').value='18:00';document.getElementById('cePl').value='of';document.getElementById('calModal').classList.add('open');}
+function saveCalEvt(){const t=document.getElementById('ceTx').value.trim();if(!t){toast('Escribe una descripción');return;}if(!calEvts[calKey])calEvts[calKey]=[];calEvts[calKey].push({txt:t,p:document.getElementById('cePl').value,hora:document.getElementById('ceHr').value});ss('cs3_cal',calEvts);closeModal('calModal');renderCal();renderProximas();toast('Publicación añadida ✓');}
+function delCalEvt(key,i){if(!confirm('¿Eliminar?'))return;calEvts[key].splice(i,1);if(!calEvts[key].length)delete calEvts[key];ss('cs3_cal',calEvts);renderCal();renderProximas();}
+
+// ── OBJETIVOS ─────────────────────────────────────────
+function renderObjetivos(){renderGoals('week');renderGoals('month');}
+function renderGoals(type){
+  const goals=type==='week'?weekGoals:monthGoals;
+  const el=document.getElementById(type+'Goals');
+  if(!goals.length){el.innerHTML=`<div style="color:var(--h);font-size:12px;padding:12px 0;text-align:center">Sin objetivos. Añade el primero.</div>`;updateProgress(type);return;}
+  el.innerHTML=goals.map((g,i)=>`<div class="chk"><input type="checkbox" ${g.done?'checked':''} onchange="toggleGoal('${type}',${i},this.checked)"><span class="chk-text${g.done?' done':''}">${g.txt}</span><button class="btn bic bd" onclick="delGoal('${type}',${i})"><i class="ti ti-x" style="font-size:11px"></i></button></div>`).join('');
+  updateProgress(type);
+}
+function updateProgress(type){
+  const goals=type==='week'?weekGoals:monthGoals;
+  const done=goals.filter(g=>g.done).length;const total=goals.length;
+  const pct=total?Math.round(done/total*100):0;
+  const pctEl=document.getElementById(type+'Pct');const barEl=document.getElementById(type+'Bar');
+  if(pctEl)pctEl.textContent=pct+'%';if(barEl)barEl.style.width=pct+'%';
+}
+function openObjModal(type){objType=type;document.getElementById('objModalT').textContent=type==='week'?'Objetivo semanal':'Objetivo mensual';document.getElementById('objTx').value='';document.getElementById('objModal').classList.add('open');}
+function saveObj(){const t=document.getElementById('objTx').value.trim();if(!t){toast('Escribe un objetivo');return;}(objType==='week'?weekGoals:monthGoals).push({txt:t,done:false});ss(objType==='week'?'cs3_wg':'cs3_mg',objType==='week'?weekGoals:monthGoals);closeModal('objModal');renderGoals(objType);toast('Objetivo añadido ✓');}
+function toggleGoal(type,i,done){(type==='week'?weekGoals:monthGoals)[i].done=done;ss(type==='week'?'cs3_wg':'cs3_mg',type==='week'?weekGoals:monthGoals);renderGoals(type);}
+function delGoal(type,i){if(!confirm('¿Eliminar?'))return;(type==='week'?weekGoals:monthGoals).splice(i,1);ss(type==='week'?'cs3_wg':'cs3_mg',type==='week'?weekGoals:monthGoals);renderGoals(type);}
+
+// ── HORAS ─────────────────────────────────────────────
+function renderHoras(){
+  const el=document.getElementById('horasList');const em=document.getElementById('horasEmpty');
+  if(!horas.length){el.innerHTML='';em.style.display='block';}
+  else{em.style.display='none';el.innerHTML=[...horas].reverse().map((h,ri)=>{const i=horas.length-1-ri;return`<div class="hora-row"><div style="flex:1"><div style="font-size:13px;font-weight:500;color:var(--t)">${h.actividad}</div><div style="font-size:11px;color:var(--h)">${h.fecha} · <span class="pt2 ${h.plat==='of'?'of2':h.plat==='fl'?'fl2':'bo2'}" style="font-size:9px">${h.plat==='of'?'OF':h.plat==='fl'?'FL':h.plat==='both'?'OF+FL':'General'}</span>${h.notas?' · '+h.notas:''}</div></div><div style="font-size:14px;font-weight:600;color:var(--t);min-width:40px;text-align:right">${h.horas}h</div><button class="btn bic bd" onclick="delHora(${i})"><i class="ti ti-trash" style="font-size:11px"></i></button></div>`;}).join('');}
+  // resumen
+  const byAct={};horas.forEach(h=>{byAct[h.actividad]=(byAct[h.actividad]||0)+parseFloat(h.horas);});
+  const totalH=Object.values(byAct).reduce((a,b)=>a+b,0);
+  const resEl=document.getElementById('horasResumen');
+  if(!totalH){resEl.innerHTML=`<div style="color:var(--h);font-size:12px;padding:12px 0">Sin datos aún.</div>`;return;}
+  const maxH=Math.max(...Object.values(byAct));
+  resEl.innerHTML=`<div style="font-size:12px;color:var(--m);margin-bottom:12px">Total registrado: <strong style="color:var(--t)">${totalH.toFixed(1)}h</strong></div>`+Object.entries(byAct).sort((a,b)=>b[1]-a[1]).map(([act,h])=>`<div class="br" style="margin-bottom:8px"><span class="blb" style="width:120px;font-size:11px">${act}</span><div class="bw"><div class="bt"><div class="bf" style="width:${Math.round(h/maxH*100)}%;background:var(--pu)"></div></div></div><span class="bv">${h.toFixed(1)}h</span></div>`).join('');
+}
+function openHoraModal(){document.getElementById('hrFe').value=new Date().toISOString().split('T')[0];document.getElementById('hrH').value='';document.getElementById('hrNo').value='';document.getElementById('horaModal').classList.add('open');}
+function saveHora(){const h=parseFloat(document.getElementById('hrH').value);if(!h){toast('Escribe las horas');return;}horas.push({fecha:document.getElementById('hrFe').value,horas:h,actividad:document.getElementById('hrAc').value,plat:document.getElementById('hrPl').value,notas:document.getElementById('hrNo').value});ss('cs3_hr',horas);closeModal('horaModal');renderHoras();toast('Sesión guardada ✓');}
+function delHora(i){horas.splice(i,1);ss('cs3_hr',horas);renderHoras();}
+
+// ── CALCULADORA ───────────────────────────────────────
+function calcular(){
+  const obj=parseFloat(document.getElementById('calc-obj').value)||0;
+  const ofP=parseFloat(document.getElementById('calc-of-price').value)||9.99;
+  const flP=parseFloat(document.getElementById('calc-fl-price').value)||7.99;
+  const ppv=parseFloat(document.getElementById('calc-ppv').value)||15;
+  const subsAct=parseFloat(document.getElementById('calc-subs').value)||0;
+  const ingAct=parseFloat(document.getElementById('calc-ing').value)||0;
+  if(!obj){document.getElementById('calcResults').innerHTML=`<div style="text-align:center;padding:24px;color:var(--h);font-size:12px">Rellena los campos de la izquierda.</div>`;return;}
+  const falta=Math.max(0,obj-ingAct);
+  const pctOfP=ofP/(ofP+flP);
+  const faltaOF=falta*pctOfP;const faltaFL=falta*(1-pctOfP);
+  const subsOFneed=Math.ceil(faltaOF/ofP);const subsFLneed=Math.ceil(faltaFL/flP);
+  const ppvNeed=Math.ceil(falta/ppv);
+  document.getElementById('calcResults').innerHTML=`
+    <div style="margin-bottom:14px;padding:12px;background:var(--surf2);border-radius:var(--rs)">
+      <div style="font-size:11px;color:var(--m);margin-bottom:4px">Objetivo mensual</div>
+      <div style="font-size:24px;font-weight:600;color:var(--t)">€${Math.round(obj).toLocaleString('es-ES')}</div>
+      <div style="font-size:11px;color:${falta>0?'var(--re)':'var(--te)'};margin-top:4px">${falta>0?'Te faltan €'+Math.round(falta).toLocaleString('es-ES'):'¡Ya alcanzado!'}</div>
+    </div>
+    ${falta>0?`
+    <div style="font-size:12px;font-weight:600;color:var(--m);margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em">Para llegar al objetivo necesitas...</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="padding:10px;background:var(--surf2);border-radius:var(--rs)"><div style="font-size:10px;color:var(--pu);font-weight:600;margin-bottom:3px">OPCIÓN A · Solo suscripciones</div><div style="font-size:13px;color:var(--t)"><strong>+${subsOFneed}</strong> subs OF a €${ofP} + <strong>+${subsFLneed}</strong> subs FL a €${flP}</div></div>
+      <div style="padding:10px;background:var(--surf2);border-radius:var(--rs)"><div style="font-size:10px;color:var(--am);font-weight:600;margin-bottom:3px">OPCIÓN B · Solo PPV</div><div style="font-size:13px;color:var(--t)"><strong>${ppvNeed}</strong> ventas PPV a €${ppv} de media</div></div>
+      <div style="padding:10px;background:var(--surf2);border-radius:var(--rs)"><div style="font-size:10px;color:var(--te);font-weight:600;margin-bottom:3px">OPCIÓN C · Mix 50/50</div><div style="font-size:13px;color:var(--t)"><strong>+${Math.ceil(subsOFneed/2)}</strong> subs OF + <strong>+${Math.ceil(subsFLneed/2)}</strong> subs FL + <strong>${Math.ceil(ppvNeed/2)}</strong> PPVs</div></div>
+    </div>`:'<div style="text-align:center;padding:20px;color:var(--te);font-size:14px;font-weight:500">¡Ya estás por encima de tu objetivo! 🎉</div>'}`;
+}
+
+// ── AJUSTES ───────────────────────────────────────────
+function renderAjustes(){
+  document.getElementById('chartEdit').innerHTML=chart_d.labels.map((l,i)=>`
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-bottom:7px">
+      <input class="fi" style="font-size:11px;padding:6px 8px" value="${l}" oninput="chart_d.labels[${i}]=this.value" placeholder="Mes ${i+1}">
+      <input class="fi" style="font-size:11px;padding:6px 8px" type="number" value="${chart_d.ofS[i]}" oninput="chart_d.ofS[${i}]=parseFloat(this.value)||0" placeholder="0" min="0">
+      <input class="fi" style="font-size:11px;padding:6px 8px" type="number" value="${chart_d.ofP[i]}" oninput="chart_d.ofP[${i}]=parseFloat(this.value)||0" placeholder="0" min="0">
+      <input class="fi" style="font-size:11px;padding:6px 8px" type="number" value="${chart_d.flS[i]}" oninput="chart_d.flS[${i}]=parseFloat(this.value)||0" placeholder="0" min="0">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-bottom:10px">
+      <span></span><span></span><span></span>
+      <input class="fi" style="font-size:11px;padding:6px 8px" type="number" value="${chart_d.flP[i]}" oninput="chart_d.flP[${i}]=parseFloat(this.value)||0" placeholder="0" min="0">
+    </div>`).join('');
+  document.getElementById('metricsEdit').innerHTML=metrics.map((m,i)=>`<div class="fg1"><label class="fl">${m.label}</label><input class="fi" id="me${i}" value="${m.val}" placeholder="0"></div>`).join('');
+}
+function saveChart(){ss('cs3_chart',chart_d);buildChart(chartView);buildDesglose();toast('Gráfico actualizado ✓');}
+function saveMetrics(){metrics.forEach((m,i)=>{const el=document.getElementById('me'+i);if(el)m.val=el.value;});ss('cs3_met',metrics);toast('Métricas guardadas ✓');}
+
+// ── UTILS ─────────────────────────────────────────────
+const esc=t=>(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.mbg').forEach(m=>m.addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');}));
+let tT;
+function toast(msg){clearTimeout(tT);document.getElementById('toastMsg').textContent=msg;const t=document.getElementById('toast');t.classList.add('show');tT=setTimeout(()=>t.classList.remove('show'),2500);}
+function resetAll(){if(!confirm('¿Borrar TODOS tus datos? No se puede deshacer.'))return;localStorage.clear();location.reload();}
+
+// ── INIT ──────────────────────────────────────────────
+initInicio();
+loadDias();
+</script>
+</body>
+</html>
